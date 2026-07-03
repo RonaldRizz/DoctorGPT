@@ -164,6 +164,7 @@ while True:
 
 	# build up a fragments string for sending to GPT
 	fragments = ""
+	title = None
 
 	for result in fragment_results:
 		title = result.get('title')
