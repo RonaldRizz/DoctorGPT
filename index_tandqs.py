@@ -58,6 +58,7 @@ for page in doc_pages:
 		# handle periodic completion errors
 		# AI completions need valid dictionaries, and sometimes GPT doesn't return a complete dict
 		# we try 5 times, but usually trying just one more time works
+		document = {}
 		for x in range(5):
 			# make sure we have enough to operate on
 			if len(words) < 6:
