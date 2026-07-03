@@ -58,22 +58,22 @@ for page in doc_pages:
 		# handle periodic completion errors
 		# AI completions need valid dictionaries, and sometimes GPT doesn't return a complete dict
 		# we try 5 times, but usually trying just one more time works
-		for x in range(5):
-			# make sure we have enough to operate on
-			if len(words) < 6:
-				document.setdefault('error', "Not enough words.")
-				print("system> Not enough words.")
-				break
+		document = {}
+		# make sure we have enough to operate on before retrying the AI call
+		if len(words) < 6:
+			document['error'] = "Not enough words."
+			print("system> Not enough words.")
+		else:
+			for x in range(5):
+				# call the AI with a document containing "words"
+				document = ai("gpt_keyterms", {"words": words})
 
-			# call the AI with a document containing "words"
-			document = ai("gpt_keyterms", {"words": words})
-
-			if not document.get('error', None) and document.get('keyterms'):
-				break
-			else:
-				print("system> ", document.get('error'))
-				print("system> Sleeping for 5 seconds and then trying again.")
-				time.sleep(5)
+				if not document.get('error', None) and document.get('keyterms'):
+					break
+				else:
+					print("system> ", document.get('error'))
+					print("system> Sleeping for 5 seconds and then trying again.")
+					time.sleep(5)
 
 		# if we don't have an error
 		if not document.get('error', None):
